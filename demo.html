@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Coast FIRE calculator | Compare full-time and part-time work</title>
+<style>
+body{margin:0;background:#f4f6f0;color:#193d35;font:16px/1.55 system-ui,sans-serif}main{width:min(calc(100% - 34px),1110px);margin:0 auto;padding:38px 0 55px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#27614e;letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700}
+.eyebrow svg{width:30px;height:30px;background:#174f40;color:#ffdf96;padding:5px;border-radius:9px;box-sizing:border-box}
+h1{font:normal clamp(40px,5vw,67px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:20px 0 14px}
+header p{max-width:750px;margin:0 0 26px;color:#49645a;font-size:clamp(16px,1.45vw,18px)}
+aside{margin-top:27px;max-width:830px}aside h2{font:600 25px Georgia,serif;letter-spacing:-.035em}aside p,footer{font-size:15px;color:#426257}footer{border-top:1px solid #d1ded7;margin-top:28px;padding-top:16px}a{color:#08604e;text-underline-offset:3px}
+@media(max-width:500px){main{width:calc(100% - 24px);padding-top:21px}header{padding:0 4px}}
+.cf-widget{--cf-ink:#183f36;--cf-line:#d7e2dc;--cf-soft:#edf3ef;--cf-panel:#fff;--cf-muted:#49665c;color:var(--cf-ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:minmax(305px, .88fr) minmax(0,1.58fr);align-items:start;gap:22px;text-align:left;color-scheme:light;isolation:isolate}
+.cf-widget *{box-sizing:border-box;min-width:0}
+.cf-widget [hidden]{display:none}
+.cf-widget button,.cf-widget input{appearance:none;font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+.cf-widget button{font-weight:650;min-height:44px;border-radius:12px;padding:6px 12px}
+.cf-widget :focus-visible{outline:3px solid #037667;outline-offset:3px}
+.cf-widget p{font:inherit;color:var(--cf-muted);font-size:.925em;line-height:1.5;margin:8px 0 14px}
+.cf-form,.cf-plot,.cf-data{background:var(--cf-panel);border:1px solid var(--cf-line);border-radius:20px;padding:22px}
+.cf-caption,.cf-lead,.cf-legend,.cf-note,.cf-widget [data-export]{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cf-caption b{font:600 clamp(20px,2vw,24px)/1.15 Georgia,serif;letter-spacing:-.03em}
+.cf-caption span,.cf-widget [data-reset]{font-size:13px}
+.cf-widget [data-reset]{color:#096b56;text-decoration:underline;text-underline-offset:3px;padding:0 2px}
+.cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}
+.cf-grid label{display:flex;flex-direction:column;justify-content:end;gap:6px;font-size:13px;font-weight:600;line-height:1.35}
+.cf-grid label:last-child{grid-column:1/-1}
+.cf-grid label>span{display:flex;align-items:center;gap:6px;color:var(--cf-muted);padding:0 11px;background:#f8faf8;border:1px solid #cbdad2;border-radius:10px}
+.cf-grid input{font-size:16px;font-weight:550;width:100%;padding:11px 0;color:var(--cf-ink);height:44px;cursor:text;-moz-appearance:textfield}
+.cf-grid input::-webkit-inner-spin-button,.cf-grid input::-webkit-outer-spin-button{appearance:none}
+.cf-grid input:focus{outline:0}
+.cf-grid label>span:focus-within{outline:3px solid #138169;outline-offset:1px;background:white}
+.cf-grid label>span:has([aria-invalid=true]){border-color:#a33b24}
+.cf-widget .cf-fine{font-size:13px;margin:16px 0}
+.cf-widget [data-export]{width:100%;background:#e5f0e9;color:#0d5848;border:1px solid #c4dacf;font-size:14px;text-align:left;padding:10px 14px}
+.cf-widget [data-export]:hover{background:#d1eadc}
+.cf-widget [data-export]:disabled{opacity:.5;cursor:not-allowed}
+.cf-modes{display:grid;grid-template-columns:1fr 1fr;background:#e0eae4;padding:4px;border-radius:16px;font-size:15px}
+.cf-modes button:hover{background:#ebf4ef}
+.cf-modes button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #133f3225;color:#0e5d49}
+.cf-snapshot{margin-top:12px;border-radius:19px;background:#103f35;color:#fff;padding:clamp(16px,2.5vw,25px)}
+.cf-widget .cf-snapshot p{color:#e3eee9;margin:9px 0 19px}
+.cf-snapshot small{font-size:13px;display:block;color:#bfdfd1}
+.cf-lead strong{display:block;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.046em;margin-top:3px}
+.cf-label{font-size:12px;font-weight:700;background:#ffe2a4;color:#543503;border-radius:20px;padding:5px 11px}
+.cf-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;border-top:1px solid #417064;padding-top:15px}
+.cf-totals b{font-size:clamp(17px,1.7vw,21px);letter-spacing:-.025em;overflow-wrap:anywhere}
+.cf-plot,.cf-data{margin-top:14px}
+.cf-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.cf-plot svg text{fill:#476157;font-size:16px;font-variant-numeric:tabular-nums}
+.cf-legend,.cf-note{justify-content:flex-start;column-gap:22px;font-size:13px}
+.cf-legend span:before{content:"";display:inline-block;border-top:3px solid #08745d;width:21px;vertical-align:middle;margin-right:7px}
+.cf-legend span+span:before{border-top:3px dashed #a94d21}
+.cf-note{border-top:1px solid var(--cf-line);padding-top:13px}
+.cf-widget .cf-risk{background:#faf2e1;padding:11px 12px;margin:14px 0 0;color:#684316;border-radius:10px;font-size:14px}
+.cf-data{padding:0}
+.cf-data summary{cursor:pointer;font-weight:650;padding:16px 20px}
+.cf-data>div{overflow:auto;max-height:280px;padding:0 14px 14px}
+.cf-data table{width:100%;font:inherit;font-size:13px;text-align:right;white-space:nowrap;border-collapse:collapse}
+.cf-data th,.cf-data td{padding:8px;border-bottom:1px solid var(--cf-line);text-align:right}
+.cf-data th:first-child{text-align:left}
+.cf-data thead{background:var(--cf-soft);position:sticky;top:0}
+.cf-update{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.cf-warning{padding:16px;margin-top:14px;border-radius:12px;color:#802e19;background:#fff1ea}
+@media(max-width:810px){.cf-widget{grid-template-columns:minmax(0,1fr);gap:16px}.cf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cf-grid label:last-child{grid-column:auto}}
+@media(max-width:550px){.cf-form,.cf-plot{padding:16px}.cf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cf-grid label:last-child{grid-column:1/-1}.cf-totals{grid-template-columns:1fr 1fr}.cf-label{display:none}.cf-legend{font-size:12px;gap:8px}.cf-plot svg text{font-size:21px}.cf-widget button{font-size:14px}.cf-grid label>span{padding:0 8px}.cf-totals b{font-size:17px}.cf-grid input{letter-spacing:-.04em}}
+@media(prefers-reduced-motion:no-preference){.cf-widget button{transition:background-color .15s ease}}
+@media print{.cf-widget{display:block}.cf-widget [data-export],.cf-widget [data-reset]{display:none}.cf-widget .cf-snapshot,.cf-widget .cf-snapshot *{color:#16392e;background:white}.cf-data>div{overflow:visible;max-height:none}}
+@media(max-width:810px){
+ .cf-work,.cf-work [data-results]:not([hidden]){display:contents}
+ .cf-widget{gap:12px}
+ .cf-modes{order:0}
+ .cf-warning,.cf-snapshot{order:1;margin-top:0}
+ .cf-form{order:2}
+ .cf-plot,.cf-data{order:3;margin-top:0}
+ .cf-work:has(.cf-warning) .cf-modes{order:0}
+ .cf-work .cf-modes + .cf-update{order:0}
+}
+
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 16H18M3 13L8 8L11 11L17 4M12 4H17V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Financial independence</div>
+<h1>Coast FIRE calculator</h1>
+<p>When could you stop saving for retirement? Compare covering expenses with earnings against drawing on investments while working part-time.</p>
+</header>
+<noscript>The example below is available offline. Turn on JavaScript to change the inputs or download a schedule.</noscript>
+<div id="planner"><div class="cf-widget"><div class="cf-form"><div class="cf-caption"><b>Your plan</b><button type="button" data-reset>Reset example</button></div><p>Use today’s dollars and take-home pay.</p><div class="cf-grid"><label>Age today<span><input name="age" type="number" step="1" min="18" max="100" required value="35" /></span></label><label>Retire at<span><input name="retirementAge" type="number" step="1" min="18" max="100" required value="65" /></span></label><label>Invested today<span>$<input name="balance" type="number" step="any" min="0" max="10000000000" required value="150000" /></span></label><label>Monthly savings<span>$<input name="monthlyContribution" type="number" step="any" min="0" max="10000000" required value="1250" /></span></label><label>Yearly spending<span>$<input name="annualSpending" type="number" step="any" min="1" max="100000000" required value="42000" /></span></label><label>Part-time pay per year<span>$<input name="annualPartTimeIncome" type="number" step="any" min="0" max="100000000" required value="30000" /></span></label><label>Investment return<span><input name="returnPct" type="number" step="any" min="-15" max="25" required value="7" />%</span></label><label>Inflation<span><input name="inflationPct" type="number" step="any" min="-5" max="25" required value="2.5" />%</span></label><label>Withdrawal rate<span><input name="withdrawalPct" type="number" step="any" min="0.1" max="20" required value="4" />%</span></label></div><p class="cf-fine">Annual rates are assumptions. Enter a return after fees, before inflation. Inputs stay in this tab.</p><button type="button" data-export>Download monthly CSV <span aria-hidden="true">↓</span></button></div><div class="cf-work"><div class="cf-modes" role="group" aria-label="Choose a work scenario"><button type="button" data-mode="coast" aria-pressed="true">Coast FIRE</button><button type="button" data-mode="barista" aria-pressed="false">Barista FIRE</button></div><div class="cf-update" role="status"></div><div data-results><section class="cf-snapshot"><div class="cf-lead"><div><small>First feasible switch</small><strong>Age 46 + 11 mo</strong></div><div class="cf-label">Coast FIRE</div></div><p>Keep saving $1,250 a month for 11 years and 11 months.</p><div class="cf-totals"><div><small>Needed today</small><b>$289,329</b></div><div><small>Gap today</small><b>$139,329</b></div><div><small>At retirement</small><b>$1,050,000</b></div></div></section><div class="cf-plot"><div class="cf-caption"><b>The path to age 65</b><span>Today’s USD</span></div><p>Earnings cover spending until retirement. Your savings grow without new deposits.</p><div class="cf-legend"><span>Saving as planned</span><span>Needed to switch</span></div><svg viewBox="0 0 636 275" role="img" aria-label="Projected balance versus the amount needed to switch. The yearly figures are in the table below."><line x1="79" x2="608" y1="220" y2="220" stroke="#dfe6e2"/><text x="68" y="225" text-anchor="end">$0</text><line x1="79" x2="608" y1="169.5" y2="169.5" stroke="#dfe6e2"/><text x="68" y="174.5" text-anchor="end">$394.35K</text><line x1="79" x2="608" y1="119" y2="119" stroke="#dfe6e2"/><text x="68" y="124" text-anchor="end">$788.71K</text><line x1="79" x2="608" y1="68.5" y2="68.5" stroke="#dfe6e2"/><text x="68" y="73.5" text-anchor="end">$1.18M</text><line x1="79" x2="608" y1="18" y2="18" stroke="#dfe6e2"/><text x="68" y="23" text-anchor="end">$1.58M</text><text x="79" y="250" text-anchor="middle">35</text><text x="184.6" y="250" text-anchor="middle">41</text><text x="290.2" y="250" text-anchor="middle">47</text><text x="395.8" y="250" text-anchor="middle">53</text><text x="501.4" y="250" text-anchor="middle">59</text><text x="607" y="250" text-anchor="middle">65</text><path d="M79.00 200.79 L80.47 200.56 L81.93 200.33 L83.40 200.10 L84.87 199.87 L86.33 199.64 L87.80 199.41 L89.27 199.17 L90.73 198.94 L92.20 198.70 L93.67 198.46 L95.13 198.23 L96.60 197.99 L98.07 197.75 L99.53 197.51 L101.00 197.27 L102.47 197.03 L103.93 196.79 L105.40 196.54 L106.87 196.30 L108.33 196.05 L109.80 195.81 L111.27 195.56 L112.73 195.31 L114.20 195.06 L115.67 194.81 L117.13 194.56 L118.60 194.31 L120.07 194.06 L121.53 193.81 L123.00 193.55 L124.47 193.30 L125.93 193.04 L127.40 192.79 L128.87 192.53 L130.33 192.27 L131.80 192.01 L133.27 191.75 L134.73 191.49 L136.20 191.23 L137.67 190.96 L139.13 190.70 L140.60 190.43 L142.07 190.17 L143.53 189.90 L145.00 189.63 L146.47 189.36 L147.93 189.09 L149.40 188.82 L150.87 188.55 L152.33 188.28 L153.80 188.00 L155.27 187.73 L156.73 187.45 L158.20 187.18 L159.67 186.90 L161.13 186.62 L162.60 186.34 L164.07 186.06 L165.53 185.78 L167.00 185.49 L168.47 185.21 L169.93 184.92 L171.40 184.64 L172.87 184.35 L174.33 184.06 L175.80 183.77 L177.27 183.48 L178.73 183.19 L180.20 182.90 L181.67 182.61 L183.13 182.31 L184.60 182.02 L186.07 181.72 L187.53 181.43 L189.00 181.13 L190.47 180.83 L191.93 180.53 L193.40 180.23 L194.87 179.92 L196.33 179.62 L197.80 179.31 L199.27 179.01 L200.73 178.70 L202.20 178.39 L203.67 178.08 L205.13 177.77 L206.60 177.46 L208.07 177.15 L209.53 176.83 L211.00 176.52 L212.47 176.20 L213.93 175.89 L215.40 175.57 L216.87 175.25 L218.33 174.93 L219.80 174.61 L221.27 174.28 L222.73 173.96 L224.20 173.63 L225.67 173.31 L227.13 172.98 L228.60 172.65 L230.07 172.32 L231.53 171.99 L233.00 171.66 L234.47 171.32 L235.93 170.99 L237.40 170.65 L238.87 170.32 L240.33 169.98 L241.80 169.64 L243.27 169.30 L244.73 168.96 L246.20 168.61 L247.67 168.27 L249.13 167.92 L250.60 167.58 L252.07 167.23 L253.53 166.88 L255.00 166.53 L256.47 166.18 L257.93 165.82 L259.40 165.47 L260.87 165.11 L262.33 164.76 L263.80 164.40 L265.27 164.04 L266.73 163.68 L268.20 163.32 L269.67 162.95 L271.13 162.59 L272.60 162.22 L274.07 161.85 L275.53 161.49 L277.00 161.12 L278.47 160.74 L279.93 160.37 L281.40 160.00 L282.87 159.62 L284.33 159.25 L285.80 158.87 L287.27 158.49 L288.73 158.11 L290.20 157.73 L291.67 157.34 L293.13 156.96 L294.60 156.57 L296.07 156.18 L297.53 155.80 L299.00 155.40 L300.47 155.01 L301.93 154.62 L303.40 154.23 L304.87 153.83 L306.33 153.43 L307.80 153.03 L309.27 152.63 L310.73 152.23 L312.20 151.83 L313.67 151.42 L315.13 151.02 L316.60 150.61 L318.07 150.20 L319.53 149.79 L321.00 149.38 L322.47 148.96 L323.93 148.55 L325.40 148.13 L326.87 147.72 L328.33 147.30 L329.80 146.88 L331.27 146.45 L332.73 146.03 L334.20 145.60 L335.67 145.18 L337.13 144.75 L338.60 144.32 L340.07 143.89 L341.53 143.45 L343.00 143.02 L344.47 142.58 L345.93 142.15 L347.40 141.71 L348.87 141.27 L350.33 140.82 L351.80 140.38 L353.27 139.93 L354.73 139.49 L356.20 139.04 L357.67 138.59 L359.13 138.13 L360.60 137.68 L362.07 137.23 L363.53 136.77 L365.00 136.31 L366.47 135.85 L367.93 135.39 L369.40 134.92 L370.87 134.46 L372.33 133.99 L373.80 133.52 L375.27 133.05 L376.73 132.58 L378.20 132.11 L379.67 131.63 L381.13 131.15 L382.60 130.68 L384.07 130.20 L385.53 129.71 L387.00 129.23 L388.47 128.74 L389.93 128.26 L391.40 127.77 L392.87 127.28 L394.33 126.78 L395.80 126.29 L397.27 125.79 L398.73 125.30 L400.20 124.80 L401.67 124.29 L403.13 123.79 L404.60 123.29 L406.07 122.78 L407.53 122.27 L409.00 121.76 L410.47 121.25 L411.93 120.73 L413.40 120.22 L414.87 119.70 L416.33 119.18 L417.80 118.66 L419.27 118.13 L420.73 117.61 L422.20 117.08 L423.67 116.55 L425.13 116.02 L426.60 115.49 L428.07 114.95 L429.53 114.41 L431.00 113.88 L432.47 113.34 L433.93 112.79 L435.40 112.25 L436.87 111.70 L438.33 111.15 L439.80 110.60 L441.27 110.05 L442.73 109.50 L444.20 108.94 L445.67 108.38 L447.13 107.82 L448.60 107.26 L450.07 106.69 L451.53 106.13 L453.00 105.56 L454.47 104.99 L455.93 104.42 L457.40 103.84 L458.87 103.26 L460.33 102.68 L461.80 102.10 L463.27 101.52 L464.73 100.94 L466.20 100.35 L467.67 99.76 L469.13 99.17 L470.60 98.57 L472.07 97.98 L473.53 97.38 L475.00 96.78 L476.47 96.18 L477.93 95.58 L479.40 94.97 L480.87 94.36 L482.33 93.75 L483.80 93.14 L485.27 92.52 L486.73 91.90 L488.20 91.28 L489.67 90.66 L491.13 90.04 L492.60 89.41 L494.07 88.78 L495.53 88.15 L497.00 87.52 L498.47 86.89 L499.93 86.25 L501.40 85.61 L502.87 84.97 L504.33 84.32 L505.80 83.67 L507.27 83.03 L508.73 82.37 L510.20 81.72 L511.67 81.06 L513.13 80.41 L514.60 79.75 L516.07 79.08 L517.53 78.42 L519.00 77.75 L520.47 77.08 L521.93 76.41 L523.40 75.73 L524.87 75.05 L526.33 74.37 L527.80 73.69 L529.27 73.01 L530.73 72.32 L532.20 71.63 L533.67 70.94 L535.13 70.24 L536.60 69.54 L538.07 68.84 L539.53 68.14 L541.00 67.44 L542.47 66.73 L543.93 66.02 L545.40 65.31 L546.87 64.59 L548.33 63.88 L549.80 63.16 L551.27 62.43 L552.73 61.71 L554.20 60.98 L555.67 60.25 L557.13 59.52 L558.60 58.78 L560.07 58.04 L561.53 57.30 L563.00 56.56 L564.47 55.81 L565.93 55.06 L567.40 54.31 L568.87 53.56 L570.33 52.80 L571.80 52.04 L573.27 51.28 L574.73 50.51 L576.20 49.74 L577.67 48.97 L579.13 48.20 L580.60 47.42 L582.07 46.64 L583.53 45.86 L585.00 45.08 L586.47 44.29 L587.93 43.50 L589.40 42.71 L590.87 41.91 L592.33 41.11 L593.80 40.31 L595.27 39.50 L596.73 38.70 L598.20 37.89 L599.67 37.07 L601.13 36.26 L602.60 35.44 L604.07 34.62 L605.53 33.79 L607.00 32.96 L607 220 L79 220 Z" fill="#128169" opacity=".09"/><path d="M79.00 182.95 L80.47 182.82 L81.93 182.68 L83.40 182.55 L84.87 182.41 L86.33 182.28 L87.80 182.14 L89.27 182.01 L90.73 181.87 L92.20 181.74 L93.67 181.60 L95.13 181.46 L96.60 181.32 L98.07 181.18 L99.53 181.04 L101.00 180.90 L102.47 180.76 L103.93 180.62 L105.40 180.48 L106.87 180.34 L108.33 180.20 L109.80 180.06 L111.27 179.91 L112.73 179.77 L114.20 179.62 L115.67 179.48 L117.13 179.33 L118.60 179.19 L120.07 179.04 L121.53 178.90 L123.00 178.75 L124.47 178.60 L125.93 178.45 L127.40 178.30 L128.87 178.15 L130.33 178.00 L131.80 177.85 L133.27 177.70 L134.73 177.55 L136.20 177.40 L137.67 177.24 L139.13 177.09 L140.60 176.94 L142.07 176.78 L143.53 176.63 L145.00 176.47 L146.47 176.32 L147.93 176.16 L149.40 176.00 L150.87 175.84 L152.33 175.69 L153.80 175.53 L155.27 175.37 L156.73 175.21 L158.20 175.05 L159.67 174.88 L161.13 174.72 L162.60 174.56 L164.07 174.40 L165.53 174.23 L167.00 174.07 L168.47 173.91 L169.93 173.74 L171.40 173.57 L172.87 173.41 L174.33 173.24 L175.80 173.07 L177.27 172.90 L178.73 172.74 L180.20 172.57 L181.67 172.40 L183.13 172.22 L184.60 172.05 L186.07 171.88 L187.53 171.71 L189.00 171.54 L190.47 171.36 L191.93 171.19 L193.40 171.01 L194.87 170.84 L196.33 170.66 L197.80 170.48 L199.27 170.31 L200.73 170.13 L202.20 169.95 L203.67 169.77 L205.13 169.59 L206.60 169.41 L208.07 169.23 L209.53 169.04 L211.00 168.86 L212.47 168.68 L213.93 168.49 L215.40 168.31 L216.87 168.12 L218.33 167.94 L219.80 167.75 L221.27 167.56 L222.73 167.38 L224.20 167.19 L225.67 167.00 L227.13 166.81 L228.60 166.62 L230.07 166.43 L231.53 166.23 L233.00 166.04 L234.47 165.85 L235.93 165.65 L237.40 165.46 L238.87 165.26 L240.33 165.07 L241.80 164.87 L243.27 164.67 L244.73 164.47 L246.20 164.27 L247.67 164.07 L249.13 163.87 L250.60 163.67 L252.07 163.47 L253.53 163.27 L255.00 163.06 L256.47 162.86 L257.93 162.65 L259.40 162.45 L260.87 162.24 L262.33 162.03 L263.80 161.83 L265.27 161.62 L266.73 161.41 L268.20 161.20 L269.67 160.99 L271.13 160.78 L272.60 160.56 L274.07 160.35 L275.53 160.14 L277.00 159.92 L278.47 159.71 L279.93 159.49 L281.40 159.27 L282.87 159.05 L284.33 158.84 L285.80 158.62 L287.27 158.40 L288.73 158.18 L290.20 157.95 L291.67 157.73 L293.13 157.51 L294.60 157.28 L296.07 157.06 L297.53 156.83 L299.00 156.61 L300.47 156.38 L301.93 156.15 L303.40 155.92 L304.87 155.69 L306.33 155.46 L307.80 155.23 L309.27 155.00 L310.73 154.76 L312.20 154.53 L313.67 154.30 L315.13 154.06 L316.60 153.82 L318.07 153.59 L319.53 153.35 L321.00 153.11 L322.47 152.87 L323.93 152.63 L325.40 152.39 L326.87 152.14 L328.33 151.90 L329.80 151.66 L331.27 151.41 L332.73 151.16 L334.20 150.92 L335.67 150.67 L337.13 150.42 L338.60 150.17 L340.07 149.92 L341.53 149.67 L343.00 149.42 L344.47 149.16 L345.93 148.91 L347.40 148.66 L348.87 148.40 L350.33 148.14 L351.80 147.88 L353.27 147.63 L354.73 147.37 L356.20 147.11 L357.67 146.84 L359.13 146.58 L360.60 146.32 L362.07 146.05 L363.53 145.79 L365.00 145.52 L366.47 145.26 L367.93 144.99 L369.40 144.72 L370.87 144.45 L372.33 144.18 L373.80 143.91 L375.27 143.63 L376.73 143.36 L378.20 143.08 L379.67 142.81 L381.13 142.53 L382.60 142.25 L384.07 141.97 L385.53 141.69 L387.00 141.41 L388.47 141.13 L389.93 140.85 L391.40 140.57 L392.87 140.28 L394.33 139.99 L395.80 139.71 L397.27 139.42 L398.73 139.13 L400.20 138.84 L401.67 138.55 L403.13 138.26 L404.60 137.96 L406.07 137.67 L407.53 137.37 L409.00 137.08 L410.47 136.78 L411.93 136.48 L413.40 136.18 L414.87 135.88 L416.33 135.58 L417.80 135.28 L419.27 134.97 L420.73 134.67 L422.20 134.36 L423.67 134.05 L425.13 133.75 L426.60 133.44 L428.07 133.13 L429.53 132.82 L431.00 132.50 L432.47 132.19 L433.93 131.87 L435.40 131.56 L436.87 131.24 L438.33 130.92 L439.80 130.60 L441.27 130.28 L442.73 129.96 L444.20 129.64 L445.67 129.31 L447.13 128.99 L448.60 128.66 L450.07 128.33 L451.53 128.00 L453.00 127.67 L454.47 127.34 L455.93 127.01 L457.40 126.68 L458.87 126.34 L460.33 126.01 L461.80 125.67 L463.27 125.33 L464.73 124.99 L466.20 124.65 L467.67 124.31 L469.13 123.97 L470.60 123.62 L472.07 123.28 L473.53 122.93 L475.00 122.58 L476.47 122.23 L477.93 121.88 L479.40 121.53 L480.87 121.18 L482.33 120.82 L483.80 120.47 L485.27 120.11 L486.73 119.75 L488.20 119.39 L489.67 119.03 L491.13 118.67 L492.60 118.30 L494.07 117.94 L495.53 117.57 L497.00 117.21 L498.47 116.84 L499.93 116.47 L501.40 116.10 L502.87 115.72 L504.33 115.35 L505.80 114.97 L507.27 114.60 L508.73 114.22 L510.20 113.84 L511.67 113.46 L513.13 113.08 L514.60 112.69 L516.07 112.31 L517.53 111.92 L519.00 111.53 L520.47 111.14 L521.93 110.75 L523.40 110.36 L524.87 109.97 L526.33 109.57 L527.80 109.18 L529.27 108.78 L530.73 108.38 L532.20 107.98 L533.67 107.58 L535.13 107.18 L536.60 106.77 L538.07 106.37 L539.53 105.96 L541.00 105.55 L542.47 105.14 L543.93 104.73 L545.40 104.31 L546.87 103.90 L548.33 103.48 L549.80 103.06 L551.27 102.64 L552.73 102.22 L554.20 101.80 L555.67 101.38 L557.13 100.95 L558.60 100.52 L560.07 100.10 L561.53 99.67 L563.00 99.23 L564.47 98.80 L565.93 98.37 L567.40 97.93 L568.87 97.49 L570.33 97.05 L571.80 96.61 L573.27 96.17 L574.73 95.72 L576.20 95.28 L577.67 94.83 L579.13 94.38 L580.60 93.93 L582.07 93.48 L583.53 93.03 L585.00 92.57 L586.47 92.11 L587.93 91.65 L589.40 91.19 L590.87 90.73 L592.33 90.27 L593.80 89.80 L595.27 89.34 L596.73 88.87 L598.20 88.40 L599.67 87.93 L601.13 87.45 L602.60 86.98 L604.07 86.50 L605.53 86.02 L607.00 85.54" fill="none" stroke="#a94d21" stroke-width="3.5" stroke-dasharray="8 6"/><path d="M79.00 200.79 L80.47 200.56 L81.93 200.33 L83.40 200.10 L84.87 199.87 L86.33 199.64 L87.80 199.41 L89.27 199.17 L90.73 198.94 L92.20 198.70 L93.67 198.46 L95.13 198.23 L96.60 197.99 L98.07 197.75 L99.53 197.51 L101.00 197.27 L102.47 197.03 L103.93 196.79 L105.40 196.54 L106.87 196.30 L108.33 196.05 L109.80 195.81 L111.27 195.56 L112.73 195.31 L114.20 195.06 L115.67 194.81 L117.13 194.56 L118.60 194.31 L120.07 194.06 L121.53 193.81 L123.00 193.55 L124.47 193.30 L125.93 193.04 L127.40 192.79 L128.87 192.53 L130.33 192.27 L131.80 192.01 L133.27 191.75 L134.73 191.49 L136.20 191.23 L137.67 190.96 L139.13 190.70 L140.60 190.43 L142.07 190.17 L143.53 189.90 L145.00 189.63 L146.47 189.36 L147.93 189.09 L149.40 188.82 L150.87 188.55 L152.33 188.28 L153.80 188.00 L155.27 187.73 L156.73 187.45 L158.20 187.18 L159.67 186.90 L161.13 186.62 L162.60 186.34 L164.07 186.06 L165.53 185.78 L167.00 185.49 L168.47 185.21 L169.93 184.92 L171.40 184.64 L172.87 184.35 L174.33 184.06 L175.80 183.77 L177.27 183.48 L178.73 183.19 L180.20 182.90 L181.67 182.61 L183.13 182.31 L184.60 182.02 L186.07 181.72 L187.53 181.43 L189.00 181.13 L190.47 180.83 L191.93 180.53 L193.40 180.23 L194.87 179.92 L196.33 179.62 L197.80 179.31 L199.27 179.01 L200.73 178.70 L202.20 178.39 L203.67 178.08 L205.13 177.77 L206.60 177.46 L208.07 177.15 L209.53 176.83 L211.00 176.52 L212.47 176.20 L213.93 175.89 L215.40 175.57 L216.87 175.25 L218.33 174.93 L219.80 174.61 L221.27 174.28 L222.73 173.96 L224.20 173.63 L225.67 173.31 L227.13 172.98 L228.60 172.65 L230.07 172.32 L231.53 171.99 L233.00 171.66 L234.47 171.32 L235.93 170.99 L237.40 170.65 L238.87 170.32 L240.33 169.98 L241.80 169.64 L243.27 169.30 L244.73 168.96 L246.20 168.61 L247.67 168.27 L249.13 167.92 L250.60 167.58 L252.07 167.23 L253.53 166.88 L255.00 166.53 L256.47 166.18 L257.93 165.82 L259.40 165.47 L260.87 165.11 L262.33 164.76 L263.80 164.40 L265.27 164.04 L266.73 163.68 L268.20 163.32 L269.67 162.95 L271.13 162.59 L272.60 162.22 L274.07 161.85 L275.53 161.49 L277.00 161.12 L278.47 160.74 L279.93 160.37 L281.40 160.00 L282.87 159.62 L284.33 159.25 L285.80 158.87 L287.27 158.49 L288.73 158.11 L290.20 157.73 L291.67 157.34 L293.13 156.96 L294.60 156.57 L296.07 156.18 L297.53 155.80 L299.00 155.40 L300.47 155.01 L301.93 154.62 L303.40 154.23 L304.87 153.83 L306.33 153.43 L307.80 153.03 L309.27 152.63 L310.73 152.23 L312.20 151.83 L313.67 151.42 L315.13 151.02 L316.60 150.61 L318.07 150.20 L319.53 149.79 L321.00 149.38 L322.47 148.96 L323.93 148.55 L325.40 148.13 L326.87 147.72 L328.33 147.30 L329.80 146.88 L331.27 146.45 L332.73 146.03 L334.20 145.60 L335.67 145.18 L337.13 144.75 L338.60 144.32 L340.07 143.89 L341.53 143.45 L343.00 143.02 L344.47 142.58 L345.93 142.15 L347.40 141.71 L348.87 141.27 L350.33 140.82 L351.80 140.38 L353.27 139.93 L354.73 139.49 L356.20 139.04 L357.67 138.59 L359.13 138.13 L360.60 137.68 L362.07 137.23 L363.53 136.77 L365.00 136.31 L366.47 135.85 L367.93 135.39 L369.40 134.92 L370.87 134.46 L372.33 133.99 L373.80 133.52 L375.27 133.05 L376.73 132.58 L378.20 132.11 L379.67 131.63 L381.13 131.15 L382.60 130.68 L384.07 130.20 L385.53 129.71 L387.00 129.23 L388.47 128.74 L389.93 128.26 L391.40 127.77 L392.87 127.28 L394.33 126.78 L395.80 126.29 L397.27 125.79 L398.73 125.30 L400.20 124.80 L401.67 124.29 L403.13 123.79 L404.60 123.29 L406.07 122.78 L407.53 122.27 L409.00 121.76 L410.47 121.25 L411.93 120.73 L413.40 120.22 L414.87 119.70 L416.33 119.18 L417.80 118.66 L419.27 118.13 L420.73 117.61 L422.20 117.08 L423.67 116.55 L425.13 116.02 L426.60 115.49 L428.07 114.95 L429.53 114.41 L431.00 113.88 L432.47 113.34 L433.93 112.79 L435.40 112.25 L436.87 111.70 L438.33 111.15 L439.80 110.60 L441.27 110.05 L442.73 109.50 L444.20 108.94 L445.67 108.38 L447.13 107.82 L448.60 107.26 L450.07 106.69 L451.53 106.13 L453.00 105.56 L454.47 104.99 L455.93 104.42 L457.40 103.84 L458.87 103.26 L460.33 102.68 L461.80 102.10 L463.27 101.52 L464.73 100.94 L466.20 100.35 L467.67 99.76 L469.13 99.17 L470.60 98.57 L472.07 97.98 L473.53 97.38 L475.00 96.78 L476.47 96.18 L477.93 95.58 L479.40 94.97 L480.87 94.36 L482.33 93.75 L483.80 93.14 L485.27 92.52 L486.73 91.90 L488.20 91.28 L489.67 90.66 L491.13 90.04 L492.60 89.41 L494.07 88.78 L495.53 88.15 L497.00 87.52 L498.47 86.89 L499.93 86.25 L501.40 85.61 L502.87 84.97 L504.33 84.32 L505.80 83.67 L507.27 83.03 L508.73 82.37 L510.20 81.72 L511.67 81.06 L513.13 80.41 L514.60 79.75 L516.07 79.08 L517.53 78.42 L519.00 77.75 L520.47 77.08 L521.93 76.41 L523.40 75.73 L524.87 75.05 L526.33 74.37 L527.80 73.69 L529.27 73.01 L530.73 72.32 L532.20 71.63 L533.67 70.94 L535.13 70.24 L536.60 69.54 L538.07 68.84 L539.53 68.14 L541.00 67.44 L542.47 66.73 L543.93 66.02 L545.40 65.31 L546.87 64.59 L548.33 63.88 L549.80 63.16 L551.27 62.43 L552.73 61.71 L554.20 60.98 L555.67 60.25 L557.13 59.52 L558.60 58.78 L560.07 58.04 L561.53 57.30 L563.00 56.56 L564.47 55.81 L565.93 55.06 L567.40 54.31 L568.87 53.56 L570.33 52.80 L571.80 52.04 L573.27 51.28 L574.73 50.51 L576.20 49.74 L577.67 48.97 L579.13 48.20 L580.60 47.42 L582.07 46.64 L583.53 45.86 L585.00 45.08 L586.47 44.29 L587.93 43.50 L589.40 42.71 L590.87 41.91 L592.33 41.11 L593.80 40.31 L595.27 39.50 L596.73 38.70 L598.20 37.89 L599.67 37.07 L601.13 36.26 L602.60 35.44 L604.07 34.62 L605.53 33.79 L607.00 32.96" fill="none" stroke="#08745d" stroke-width="4"/><path d="M288.73333333333335 158.10823996571276 V220" stroke="#08745d" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="288.73333333333335" cy="158.10823996571276" r="7" fill="#fcce6f" stroke="#173d37" stroke-width="3"/></svg><div class="cf-note"><span>Real annual return <b>4.39%</b></span><span>Monthly savings to reach retirement target <b>$690</b></span></div><p class="cf-risk">If returns fall by one percentage point, the model gives <b>age 57 + 1 mo</b>.</p></div><details class="cf-data"><summary>Year-by-year amounts</summary><div tabindex="0" role="region" aria-label="Yearly amounts"><table><thead><tr><th>Age</th><th>Balance</th><th>Coast target</th><th>Barista target</th></tr></thead><tbody><tr><th scope="row">35</th><td>$150,000</td><td>$289,329</td><td>$491,298</td></tr><tr><th scope="row">36</th><td>$171,885</td><td>$302,031</td><td>$500,628</td></tr><tr><th scope="row">37</th><td>$194,731</td><td>$315,291</td><td>$510,367</td></tr><tr><th scope="row">38</th><td>$218,579</td><td>$329,133</td><td>$520,534</td></tr><tr><th scope="row">39</th><td>$243,475</td><td>$343,583</td><td>$531,147</td></tr><tr><th scope="row">40</th><td>$269,463</td><td>$358,667</td><td>$542,226</td></tr><tr><th scope="row">41</th><td>$296,593</td><td>$374,413</td><td>$553,792</td></tr><tr><th scope="row">42</th><td>$324,914</td><td>$390,851</td><td>$565,865</td></tr><tr><th scope="row">43</th><td>$354,478</td><td>$408,010</td><td>$578,468</td></tr><tr><th scope="row">44</th><td>$385,340</td><td>$425,923</td><td>$591,625</td></tr><tr><th scope="row">45</th><td>$417,556</td><td>$444,622</td><td>$605,359</td></tr><tr><th scope="row">46</th><td>$451,188</td><td>$464,142</td><td>$619,696</td></tr><tr><th scope="row">47</th><td>$486,295</td><td>$484,519</td><td>$634,663</td></tr><tr><th scope="row">48</th><td>$522,944</td><td>$505,791</td><td>$650,286</td></tr><tr><th scope="row">49</th><td>$561,202</td><td>$527,996</td><td>$666,596</td></tr><tr><th scope="row">50</th><td>$601,140</td><td>$551,176</td><td>$683,622</td></tr><tr><th scope="row">51</th><td>$642,831</td><td>$575,374</td><td>$701,395</td></tr><tr><th scope="row">52</th><td>$686,352</td><td>$600,635</td><td>$719,948</td></tr><tr><th scope="row">53</th><td>$731,784</td><td>$627,004</td><td>$739,316</td></tr><tr><th scope="row">54</th><td>$779,211</td><td>$654,531</td><td>$759,534</td></tr><tr><th scope="row">55</th><td>$828,720</td><td>$683,267</td><td>$780,640</td></tr><tr><th scope="row">56</th><td>$880,402</td><td>$713,264</td><td>$802,672</td></tr><tr><th scope="row">57</th><td>$934,353</td><td>$744,578</td><td>$825,672</td></tr><tr><th scope="row">58</th><td>$990,673</td><td>$777,266</td><td>$849,681</td></tr><tr><th scope="row">59</th><td>$1,049,466</td><td>$811,390</td><td>$874,745</td></tr><tr><th scope="row">60</th><td>$1,110,839</td><td>$847,012</td><td>$900,909</td></tr><tr><th scope="row">61</th><td>$1,174,907</td><td>$884,198</td><td>$928,221</td></tr><tr><th scope="row">62</th><td>$1,241,788</td><td>$923,017</td><td>$956,733</td></tr><tr><th scope="row">63</th><td>$1,311,605</td><td>$963,539</td><td>$986,496</td></tr><tr><th scope="row">64</th><td>$1,384,487</td><td>$1,005,841</td><td>$1,017,566</td></tr><tr><th scope="row">65</th><td>$1,460,569</td><td>$1,050,000</td><td>$1,050,000</td></tr></tbody></table></div></details></div></div></div></div>
+<aside>
+<h2>What changes when you switch?</h2>
+<p><b>Coast FIRE</b> assumes earnings cover living costs until retirement. <b>Barista FIRE</b> uses investments to make up the difference between spending and part-time pay. Both scenarios stop new deposits at the switch. The green line assumes you keep saving until the month you choose.</p>
+<p>Divide yearly spending by your withdrawal rate to get a hypothetical retirement target. The model discounts it using the return after inflation and adds the present value of any monthly spending gap. It tests each month, with deposits and withdrawals at month-end.</p>
+<p>Figures are illustrative. Returns are constant, spending stays level after inflation, and excess pay is not reinvested. The model excludes tax changes, pensions, market shocks and portfolio survival after retirement. A withdrawal rate is an assumption. Actual outcomes vary.</p>
+</aside>
+<footer>Built by <a href="https://ipulseai.com/open-source">iPulse AI</a> · <a href="https://github.com/TheFutureEdge/coast-fire-calculator">Source and calculation tests</a></footer>
+</main>
+<script>
+/** Amounts are in today's currency units. Percentages use 5 for 5%. */
+function comparePlans(input) {
+  if (!input || typeof input !== 'object') throw new TypeError('Supply the planning assumptions.')
+  const read = (key, min, max, whole = false) => {
+    const value = input[key]
+    if (!Number.isFinite(value) || value < min || value > max || (whole && !Number.isInteger(value))) {
+      throw new RangeError(key + ' must be ' + (whole ? 'a whole number ' : '') + 'between ' + min + ' and ' + max + '.')
+    }
+    return value
+  }
+  const age = read('age', 18, 100, true)
+  const retirementAge = read('retirementAge', age, 100, true)
+  const balance = read('balance', 0, 1e10)
+  const monthlyContribution = read('monthlyContribution', 0, 1e7)
+  const annualSpending = read('annualSpending', 1, 1e8)
+  const annualPartTimeIncome = read('annualPartTimeIncome', 0, 1e8)
+  const nominal = read('returnPct', -15, 25)
+  const inflation = read('inflationPct', -5, 25)
+  const withdrawal = read('withdrawalPct', 0.1, 20)
+  const months = 12 * (retirementAge - age)
+  const logRate = (Math.log1p(nominal / 100) - Math.log1p(inflation / 100)) / 12
+  const rate = Math.expm1(logRate)
+  const growth = n => Math.exp(n * logRate)
+  const annuity = n => rate === 0 ? n : Math.expm1(n * logRate) / rate
+  const target = annualSpending / (withdrawal / 100)
+  // Part-time earnings offset spending. Surplus income is not invested.
+  const monthlyGap = Math.max(0, annualSpending - annualPartTimeIncome) / 12
+  const needed = months ? Math.max(0, (target - balance * growth(months)) / annuity(months)) : balance >= target ? 0 : null
+  const timeline = []
+  let coastMonth = null
+  let baristaMonth = null
+  for (let month = 0; month <= months; month++) {
+    const remaining = months - month
+    const saving = balance * growth(month) + monthlyContribution * annuity(month)
+    const coast = target / growth(remaining)
+    const barista = coast + monthlyGap * -annuity(-remaining)
+    const covers = amount => saving + 8 * Number.EPSILON * Math.max(saving, amount) >= amount
+    if (coastMonth === null && covers(coast)) coastMonth = month
+    if (baristaMonth === null && covers(barista)) baristaMonth = month
+    timeline.push({ month, saving, coast, barista })
+  }
+  return { months, realReturnPct: Math.expm1(logRate * 12) * 100, target, monthlyGap, needed,
+    coastMonth, baristaMonth, timeline }
+}
+
+
+
+const sample = Object.freeze({
+  age: 35, retirementAge: 65, balance: 150000, monthlyContribution: 1250, annualSpending: 42000,
+  annualPartTimeIncome: 30000, returnPct: 7, inflationPct: 2.5, withdrawalPct: 4
+})
+const fields = [
+  ['age','Age today',18,100], ['retirementAge','Retire at',18,100],
+  ['balance','Invested today',0,1e10,'$'], ['monthlyContribution','Monthly savings',0,1e7,'$'],
+  ['annualSpending','Yearly spending',1,1e8,'$'], ['annualPartTimeIncome','Part-time pay per year',0,1e8,'$'],
+  ['returnPct','Investment return',-15,25,'%'], ['inflationPct','Inflation',-5,25,'%'],
+  ['withdrawalPct','Withdrawal rate',0.1,20,'%']
+]
+const full = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+const compact = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2})
+const money = n => (Math.abs(n)>=1e8 ? compact : full).format(n)
+const ageAt = (age,n) => n===null?'Beyond plan':n===0?'Today':'Age '+(age+Math.floor(n/12))+(n%12?' + '+n%12+' mo':'')
+const modeLabel = key => key==='coast'?'Coast FIRE':'Barista FIRE'
+const keyFor = mode => mode==='barista'?'barista':'coast'
+
+function plot(input, data, key) {
+  const {timeline, months} = data
+  const chosen = data[key+'Month']
+  const top = Math.max(...timeline.map(row=>Math.max(row.saving,row[key]))) * 1.08
+  const x = i => 79 + 528 * i/Math.max(1,months)
+  const y = value => 220 - 202 * value/top
+  const path = metric => timeline.map(r=>(r.month?'L':'M')+x(r.month).toFixed(2)+' '+y(r[metric]).toFixed(2)).join(' ')
+  const ticks = [0,1,2,3,4].map(i=>top*i/4)
+  const years = Math.min(5,months/12)
+  const xTicks = Array.from({length:years+1},(_,i)=>Math.round(months/12*i/Math.max(1,years)))
+  const svg = [
+    '<svg viewBox="0 0 636 275" role="img" aria-label="Projected balance versus the amount needed to switch. The yearly figures are in the table below.">',
+    ...ticks.map(v=>'<line x1="79" x2="608" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dfe6e2"/><text x="68" y="'+(y(v)+5)+'" text-anchor="end">'+compact.format(v)+'</text>'),
+    ...xTicks.map(v=>'<text x="'+x(v*12)+'" y="250" text-anchor="middle">'+(input.age+v)+'</text>'),
+    '<path d="'+path('saving')+' L'+x(months)+' 220 L79 220 Z" fill="#128169" opacity=".09"/>',
+    '<path d="'+path(key)+'" fill="none" stroke="#a94d21" stroke-width="3.5" stroke-dasharray="8 6"/>',
+    '<path d="'+path('saving')+'" fill="none" stroke="#08745d" stroke-width="4"/>'
+  ]
+  if(chosen!==null){
+    const cx=x(chosen),cy=y(timeline[chosen].saving)
+    svg.push('<path d="M'+cx+' '+cy+' V220" stroke="#08745d" stroke-width="1.5" stroke-dasharray="3 4"/>',
+      '<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#fcce6f" stroke="#173d37" stroke-width="3"/>')
+  }
+  if(!months)svg.push('<circle cx="79" cy="'+y(timeline[0][key])+'" r="5" fill="#a94d21"/>',
+    '<circle cx="79" cy="'+y(timeline[0].saving)+'" r="4" fill="#08745d"/>')
+  return svg.join('')+'</svg>'
+}
+
+function results(input, mode) {
+  const data = comparePlans(input)
+  const key = keyFor(mode), initial = data.timeline[0][key]
+  const when = data[key+'Month'], gap = initial - input.balance
+  const timeline = data.timeline.filter(row=>row.month%12===0)
+  const downside = input.returnPct>=-14 ? comparePlans({...input,returnPct:input.returnPct-1}) : null
+  const scenario = key==='coast' ? 'Earnings cover spending until retirement. Your savings grow without new deposits.'
+    : 'You stop saving and use your portfolio to cover '+money(data.monthlyGap)+' a month until retirement.'
+  const span = when===null?'' : [[Math.floor(when/12),'year'],[when%12,'month']].filter(([n])=>n>0)
+    .map(([n,label])=>n+' '+label+(n===1?'':'s')).join(' and ')
+  const note = when===null ? 'The projected balance falls short by retirement.' :
+    when===0 ? 'Your current balance meets the model’s threshold.' :
+    'Keep saving '+money(input.monthlyContribution)+' a month for '+span+'.'
+  return '<section class="cf-snapshot"><div class="cf-lead"><div><small>First feasible switch</small><strong>'+ageAt(input.age,when)+'</strong></div>'+
+    '<div class="cf-label">'+modeLabel(key)+'</div></div><p>'+note+'</p>'+
+    '<div class="cf-totals"><div><small>Needed today</small><b>'+money(initial)+'</b></div>'+
+    '<div><small>'+(gap>=0?'Gap today':'Above target')+'</small><b>'+money(Math.abs(gap))+'</b></div>'+
+    '<div><small>At retirement</small><b>'+money(data.target)+'</b></div></div></section>'+
+    '<div class="cf-plot"><div class="cf-caption"><b>The path to age '+input.retirementAge+'</b><span>Today’s USD</span></div>'+
+    '<p>'+scenario+'</p><div class="cf-legend"><span>Saving as planned</span><span>Needed to switch</span></div>'+
+    plot(input,data,key)+'<div class="cf-note"><span>Real annual return <b>'+data.realReturnPct.toFixed(2)+'%</b></span>'+
+    '<span>Monthly savings to reach retirement target <b>'+(data.needed===null?'No time left':money(Math.ceil(data.needed)))+'</b></span></div>'+
+    (downside?'<p class="cf-risk">If returns fall by one percentage point, the model gives <b>'+ageAt(input.age,downside[key+'Month']).toLowerCase()+'</b>.</p>':'')+
+    '</div><details class="cf-data"><summary>Year-by-year amounts</summary><div tabindex="0" role="region" aria-label="Yearly amounts"><table><thead><tr><th>Age</th><th>Balance</th><th>Coast target</th><th>Barista target</th></tr></thead><tbody>'+
+    timeline.map(r=>'<tr><th scope="row">'+(input.age+r.month/12)+'</th><td>'+money(r.saving)+'</td><td>'+money(r.coast)+'</td><td>'+money(r.barista)+'</td></tr>').join('')+
+    '</tbody></table></div></details>'
+}
+
+function renderPlanner() {
+  return '<div class="cf-widget"><div class="cf-form"><div class="cf-caption"><b>Your plan</b><button type="button" data-reset>Reset example</button></div>'+
+    '<p>Use today’s dollars and take-home pay.</p><div class="cf-grid">'+
+    fields.map(([k,label,min,max,unit])=>'<label>'+label+'<span>'+(unit==='$'?'$':'')+
+      '<input name="'+k+'" type="number" step="'+(unit?'any':1)+'" min="'+min+'" max="'+max+'" required value="'+sample[k]+'" />'+(unit==='%'?'%':'')+'</span></label>').join('')+
+    '</div><p class="cf-fine">Annual rates are assumptions. Enter a return after fees, before inflation. Inputs stay in this tab.</p>'+
+    '<button type="button" data-export>Download monthly CSV <span aria-hidden="true">↓</span></button></div>'+
+    '<div class="cf-work"><div class="cf-modes" role="group" aria-label="Choose a work scenario">'+
+    '<button type="button" data-mode="coast" aria-pressed="true">Coast FIRE</button><button type="button" data-mode="barista" aria-pressed="false">Barista FIRE</button></div>'+
+    '<div class="cf-update" role="status"></div><div data-results>'+results(sample,'coast')+'</div></div></div>'
+}
+
+function planCsv(input) {
+  const {timeline} = comparePlans(input)
+  const keys=fields.map(f=>f[0])
+  return [['month','projectedBalance','coastTarget','baristaTarget',...keys],
+    ...timeline.map(r=>[r.month,r.saving.toFixed(2),r.coast.toFixed(2),r.barista.toFixed(2),...keys.map(k=>Number(input[k]))])]
+    .map(row=>row.join(',')).join('\r\n')+'\r\n'
+}
+
+function mountPlanner(root) {
+  const inputs = Array.from(root.querySelectorAll('input'))
+  const modes = Array.from(root.querySelectorAll('[data-mode]'))
+  const target = root.querySelector('[data-results]'), status = root.querySelector('[role=status]')
+  const download = root.querySelector('[data-export]')
+  const release = new AbortController()
+  const opts = {signal:release.signal}
+  const values = () => Object.fromEntries(inputs.map(el=>[el.name,el.valueAsNumber]))
+  let mode='coast'
+  function update(){
+    const open = target.querySelector('details')?.open
+    const input=values()
+    const invalid=inputs.find(el=>!el.validity.valid || (el.name==='retirementAge' && input.retirementAge<input.age))
+    for(const el of inputs)el.setAttribute('aria-invalid',String(invalid===el))
+    status.className=invalid?'cf-warning':'cf-update'
+    target.hidden=download.disabled=Boolean(invalid)
+    if(invalid){
+      const name=fields.find(f=>f[0]===invalid.name)[1]
+      status.textContent=invalid.name==='retirementAge' && input.retirementAge<input.age ? 'Retirement age must be at least your age today.' :
+        name+' needs a value between '+invalid.min+' and '+invalid.max+(invalid.step==='1'?' in whole years.':'.')
+      return
+    }
+    target.innerHTML=results(input,mode)
+    if(open)target.querySelector('details').open=true
+    status.textContent=modeLabel(mode)+' first switch, '+target.querySelector('strong').textContent+'.'
+  }
+  for(const el of inputs)el.addEventListener('input',update,opts)
+  for(const btn of modes)btn.addEventListener('click',()=>{
+    mode=keyFor(btn.dataset.mode)
+    modes.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)))
+    update()
+  },opts)
+  root.querySelector('[data-reset]').addEventListener('click',()=>{
+    inputs.forEach(el=>{el.value=String(sample[el.name])})
+    modes[0].click()
+  },opts)
+  download.addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([planCsv(values())],{type:'text/csv;charset=utf-8'}))
+    const a=document.createElement('a')
+    a.href=url
+    a.download='retirement-path.csv'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),5000)
+  },opts)
+  update()
+  return ()=>release.abort()
+}
+
+mountPlanner(document.getElementById('planner'))
+</script>
+</body></html>

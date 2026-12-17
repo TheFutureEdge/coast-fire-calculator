@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Coast FIRE calculator | Compare full-time and part-time work</title>
+<style>
+body{margin:0;background:#f4f6f0;color:#193d35;font:16px/1.55 system-ui,sans-serif}main{width:min(calc(100% - 34px),1110px);margin:0 auto;padding:38px 0 55px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#27614e;letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700}
+.eyebrow svg{width:30px;height:30px;background:#174f40;color:#ffdf96;padding:5px;border-radius:9px;box-sizing:border-box}
+h1{font:normal clamp(40px,5vw,67px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:20px 0 14px}
+header p{max-width:750px;margin:0 0 26px;color:#49645a;font-size:clamp(16px,1.45vw,18px)}
+aside{margin-top:27px;max-width:830px}aside h2{font:600 25px Georgia,serif;letter-spacing:-.035em}aside p,footer{font-size:15px;color:#426257}footer{border-top:1px solid #d1ded7;margin-top:28px;padding-top:16px}a{color:#08604e;text-underline-offset:3px}
+@media(max-width:500px){main{width:calc(100% - 24px);padding-top:21px}header{padding:0 4px}}
+/*STYLES*/
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 16H18M3 13L8 8L11 11L17 4M12 4H17V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Financial independence</div>
+<h1>Coast FIRE calculator</h1>
+<p>When could you stop saving for retirement? Compare covering expenses with earnings against drawing on investments while working part-time.</p>
+</header>
+<noscript>The example below is available offline. Turn on JavaScript to change the inputs or download a schedule.</noscript>
+<div id="planner"><!--APP--></div>
+<aside>
+<h2>What changes when you switch?</h2>
+<p><b>Coast FIRE</b> assumes earnings cover living costs until retirement. <b>Barista FIRE</b> uses investments to make up the difference between spending and part-time pay. Both scenarios stop new deposits at the switch. The green line assumes you keep saving until the month you choose.</p>
+<p>Divide yearly spending by your withdrawal rate to get a hypothetical retirement target. The model discounts it using the return after inflation and adds the present value of any monthly spending gap. It tests each month, with deposits and withdrawals at month-end.</p>
+<p>Figures are illustrative. Returns are constant, spending stays level after inflation, and excess pay is not reinvested. The model excludes tax changes, pensions, market shocks and portfolio survival after retirement. A withdrawal rate is an assumption. Actual outcomes vary.</p>
+</aside>
+<footer>Built by <a href="https://ipulseai.com/open-source">iPulse AI</a> · <a href="https://github.com/TheFutureEdge/coast-fire-calculator">Source and calculation tests</a></footer>
+</main>
+<script>
+/*LOGIC*/
+mountPlanner(document.getElementById('planner'))
+</script>
+</body></html>
