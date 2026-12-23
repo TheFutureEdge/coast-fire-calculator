@@ -42,3 +42,20 @@ export function comparePlans(input) {
   return { months, realReturnPct: Math.expm1(logRate * 12) * 100, target, monthlyGap, needed,
     coastMonth, baristaMonth, timeline }
 }
+// Turn the exact model output into comparable metrics without parsing display text.
+export function scenarioChanges(current, pinned) {
+  function values(r) {
+    return [
+      ['Target balance', r.target, '$'],
+      ['Monthly income gap', r.monthlyGap, '$'],
+      ['Months to Coast', r.coastMonth, 'mo'],
+      ['Months to Barista', r.baristaMonth, 'mo']
+    ]
+  }
+  const saved = pinned ? values(pinned) : []
+  return values(current).map(([label, value, unit], i) => {
+    const before = saved[i]?.[1] ?? null
+    const change = before === null || value === null ? null : value - before
+    return { label, unit, before, value, change }
+  })
+}

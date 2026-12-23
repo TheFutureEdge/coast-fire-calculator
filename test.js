@@ -84,3 +84,15 @@ test('CSV preserves monthly assumptions including month zero and both paths',asy
   assert.match(renderPlanner(),/Year-by-year amounts/)
   assert.throws(()=>planCsv({...example,age:'=1+2'}),RangeError)
 })
+import { scenarioChanges } from './index.js'
+test('compare raw model results with a pinned scenario without changing either', () => {
+  const current = comparePlans(example)
+  const original = JSON.stringify(current)
+  assert.equal(scenarioChanges(current).length, 4)
+  for (const r of scenarioChanges(current)) {
+    assert.equal(r.change, null)
+    assert.ok(r.value === null || Number.isFinite(r.value))
+  }
+  for (const r of scenarioChanges(current, current)) assert.equal(r.change, r.value === null ? null : 0)
+  assert.equal(JSON.stringify(current), original)
+})

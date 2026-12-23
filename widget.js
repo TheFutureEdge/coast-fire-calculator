@@ -1,4 +1,4 @@
-import { comparePlans } from './index.js'
+import { scenarioChanges, comparePlans } from './index.js'
 
 export const sample = Object.freeze({
   age: 35, retirementAge: 65, balance: 150000, monthlyContribution: 1250, annualSpending: 42000,
@@ -46,8 +46,7 @@ function plot(input, data, key) {
   return svg.join('')+'</svg>'
 }
 
-function results(input, mode) {
-  const data = comparePlans(input)
+function results(input, mode, data = comparePlans(input)) {
   const key = keyFor(mode), initial = data.timeline[0][key]
   const when = data[key+'Month'], gap = initial - input.balance
   const timeline = data.timeline.filter(row=>row.month%12===0)
@@ -95,6 +94,7 @@ export function planCsv(input) {
 }
 
 export function mountPlanner(root) {
+  const compare = createComparison()
   const inputs = Array.from(root.querySelectorAll('input'))
   const modes = Array.from(root.querySelectorAll('[data-mode]'))
   const target = root.querySelector('[data-results]'), status = root.querySelector('[role=status]')
@@ -116,7 +116,9 @@ export function mountPlanner(root) {
         name+' needs a value between '+invalid.min+' and '+invalid.max+(invalid.step==='1'?' in whole years.':'.')
       return
     }
-    target.innerHTML=results(input,mode)
+    const projections=comparePlans(input)
+    target.innerHTML=results(input,mode,projections)
+    compare(target, projections)
     if(open)target.querySelector('details').open=true
     status.textContent=modeLabel(mode)+' first switch, '+target.querySelector('strong').textContent+'.'
   }
@@ -140,4 +142,67 @@ export function mountPlanner(root) {
   },opts)
   update()
   return ()=>release.abort()
+}
+
+// Scoped to one mount. Only model results are retained, never raw fields or storage.
+function createComparison() {
+  let pinned
+  const format = (value, unit) => {
+    if (value === null) return 'Not reached'
+    const n = Math.abs(value) < 0.005 ? 0 : value
+    return unit === '$' ? n.toLocaleString('en-US', {style:'currency', currency:'USD'})
+      : n.toLocaleString('en-US',{maximumFractionDigits:2}) + (unit === '%' ? '%' : ' ' + unit)
+  }
+  return function show(container, current, context = '') {
+    const slot = document.createElement('section')
+    slot.className = 'plan-compare'
+    slot.setAttribute('aria-label','Compare scenarios')
+    function draw() {
+      const rows = scenarioChanges(current, pinned?.result)
+      slot.replaceChildren()
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = pinned ? 'Clear comparison' : 'Pin these results'
+      button.onclick = event => {
+        event.stopPropagation()
+        pinned = pinned ? undefined : { result:current, context }
+        draw()
+        slot.querySelector('button').focus({preventScroll:true})
+      }
+      slot.append(button)
+      const note = document.createElement('p')
+      note.textContent = pinned ? 'Change the inputs to compare against the pinned results in this tab.' : 'Change part-time pay or contributions to see when each work schedule becomes possible.'
+      slot.append(note)
+      if (!pinned) return
+      const grid = document.createElement('div')
+      grid.className = 'plan-values'
+      function cell(value, tag = 'span') {
+        const el = document.createElement(tag)
+        el.textContent = value
+        grid.append(el)
+      }
+      cell('Measure','b')
+      cell('Pinned' + (pinned.context ? ' · '+pinned.context : ''),'b')
+      cell('Now' + (context ? ' · '+context : ''),'b')
+      for (const row of rows) {
+        cell(row.label)
+        cell(format(row.before,row.unit))
+        const delta = row.change
+        const label = delta === null ? '' : (delta >= 0.005 ? '+' : '') + format(delta, row.unit === '%' ? 'pp' : row.unit)
+        cell(format(row.value,row.unit),'b')
+        if (label) {
+          const change = document.createElement('small')
+          change.textContent = label
+          grid.lastChild.append(change)
+        }
+      }
+      slot.append(grid)
+      note.textContent = 'Changes below each current value are relative to pinned results.' +
+        (rows.some(row=>row.unit === '%' || row.unit === 'pp') ? ' pp means percentage points.' : '')
+    }
+    draw()
+    const first = container.firstElementChild
+    if (first) first.after(slot)
+    else container.append(slot)
+  }
 }

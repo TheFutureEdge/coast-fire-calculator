@@ -5,17 +5,27 @@ could cover expenses with no further contributions, or a date when investments
 could also cover a gap in part-time pay. Change assumptions and compare both
 thresholds on a monthly schedule expressed in today's dollars.
 
-[Download the offline calculator](https://github.com/TheFutureEdge/coast-fire-calculator/releases/download/v1.0.0/demo.html)
+[Download the offline calculator](https://github.com/TheFutureEdge/coast-fire-calculator/releases/download/v1.1.0/demo.html)
 and open it in a browser. The [source](demo.html) is a complete offline file.
 The example has a chart, an accessible yearly table, a one-point return
 sensitivity and CSV export. No sign-in, analytics or network calls are required.
 Keep exported files private if you use personal figures.
 
+## Compare two scenarios
+
+Select **Pin these results** and edit your assumptions. Change part-time pay or contributions to see when each work schedule becomes possible.
+The comparison stays in memory until you clear it or leave the calculator.
+The download still describes the current plan. The module also exports
+`scenarioChanges(current, pinned)` for comparing two calculation results.
+It returns the value, the previous figure and the signed change. A missing
+checkpoint has no numeric change. Dollar amounts use dollars even when
+the underlying model represents a value in cents.
+
 ## Try the model
 
 Use the ES module directly from this checkout, or install the archive from
 [release 1.0.0](https://github.com/TheFutureEdge/coast-fire-calculator/releases/tag/v1.0.0)
-with `npm install ./thefutureedge-coast-fire-calculator-1.0.0.tgz`. No runtime dependencies.
+with `npm install ./thefutureedge-coast-fire-calculator-1.1.0.tgz`. No runtime dependencies.
 
 ```js
 import {comparePlans} from './index.js'

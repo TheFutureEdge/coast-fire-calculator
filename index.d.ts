@@ -20,3 +20,6 @@ export type Comparison = {
   timeline: { month: number; saving: number; coast: number; barista: number }[]
 }
 export function comparePlans(input: Assumptions): Comparison
+export function scenarioChanges(current: Comparison, pinned?: Comparison): Array<{
+  label: string; unit: string; before: number | null; value: number | null; change: number | null
+}>
