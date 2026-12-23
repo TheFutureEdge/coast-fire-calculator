@@ -1,11 +1,13 @@
 # Coast FIRE calculator
 
+[Use the calculator on iPulse AI](https://ipulseai.com/tools/coast-fire-calculator)
+
 Compare two ways to reduce work before retirement. Model a date when earnings
 could cover expenses with no further contributions, or a date when investments
 could also cover a gap in part-time pay. Change assumptions and compare both
 thresholds on a monthly schedule expressed in today's dollars.
 
-[Download the offline calculator](https://github.com/TheFutureEdge/coast-fire-calculator/releases/download/v1.1.0/demo.html)
+[Download the offline calculator](https://github.com/TheFutureEdge/coast-fire-calculator/releases/download/v1.1.1/demo.html)
 and open it in a browser. The [source](demo.html) is a complete offline file.
 The example has a chart, an accessible yearly table, a one-point return
 sensitivity and CSV export. No sign-in, analytics or network calls are required.
@@ -24,8 +26,8 @@ the underlying model represents a value in cents.
 ## Try the model
 
 Use the ES module directly from this checkout, or install the archive from
-[release 1.0.0](https://github.com/TheFutureEdge/coast-fire-calculator/releases/tag/v1.0.0)
-with `npm install ./thefutureedge-coast-fire-calculator-1.1.0.tgz`. No runtime dependencies.
+[release 1.1.1](https://github.com/TheFutureEdge/coast-fire-calculator/releases/tag/v1.1.1)
+with `npm install ./thefutureedge-coast-fire-calculator-1.1.1.tgz`. No runtime dependencies.
 
 ```js
 import {comparePlans} from './index.js'
@@ -100,3 +102,7 @@ independent month-by-month cash-flow checks and a demo consistency check.
 
 Maintained by Future Edge Group for [iPulse AI](https://ipulseai.com/open-source).
 See [security and maintenance](SECURITY.md). MIT licensed.
+
+## Display precision
+
+Monetary results and exported dollar amounts use at most two decimal places. The model retains calculation precision internally.

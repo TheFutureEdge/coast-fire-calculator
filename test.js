@@ -96,3 +96,10 @@ test('compare raw model results with a pinned scenario without changing either',
   for (const r of scenarioChanges(current, current)) assert.equal(r.change, r.value === null ? null : 0)
   assert.equal(JSON.stringify(current), original)
 })
+
+import { planCsv } from './widget.js'
+test('CSV rounds currency inputs without rounding rates', () => {
+  const [keys, first] = planCsv({...example,monthlyContribution:123.4567,returnPct:6.4321}).split('\r\n').map(line=>line.split(','))
+  assert.equal(first[keys.indexOf('monthlyContribution')], '123.46')
+  assert.equal(first[keys.indexOf('returnPct')], '6.4321')
+})

@@ -88,8 +88,10 @@ export function renderPlanner() {
 export function planCsv(input) {
   const {timeline} = comparePlans(input)
   const keys=fields.map(f=>f[0])
+  const amounts = new Intl.NumberFormat('en-US', {useGrouping:false, maximumFractionDigits:2}).format
+  const assumptions = fields.map(([key,,,,unit]) => unit === '$' ? amounts(Number(input[key])) : Number(input[key]))
   return [['month','projectedBalance','coastTarget','baristaTarget',...keys],
-    ...timeline.map(r=>[r.month,r.saving.toFixed(2),r.coast.toFixed(2),r.barista.toFixed(2),...keys.map(k=>Number(input[k]))])]
+    ...timeline.map(r=>[r.month,r.saving.toFixed(2),r.coast.toFixed(2),r.barista.toFixed(2),...assumptions])]
     .map(row=>row.join(',')).join('\r\n')+'\r\n'
 }
 
